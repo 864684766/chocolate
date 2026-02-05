@@ -148,7 +148,7 @@
       }
     },
     "google": {
-      "api_key": "AIzaSyBpGJx5F4MUccXrr5BC8TJvdLr36qw8A-M",
+      "api_key": "",
       "description": "Google 提供商",
       "models": {
         "gemini-2.5-flash": {
