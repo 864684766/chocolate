@@ -14,7 +14,7 @@ if __name__ == '__main__':
     server_config = config.get("server", {})
     
     host = server_config.get("host", "0.0.0.0")
-    port = server_config.get("port", 8000)
+    port = server_config.get("port", 8001)
     reload = server_config.get("reload", False)
     
     if reload:

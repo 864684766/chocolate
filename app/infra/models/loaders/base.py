@@ -18,12 +18,11 @@ logger = logging.getLogger(__name__)
 
 
 class ModelType(str, Enum):
-    """模型类型枚举"""
+    """喂养 processing 使用的模型类型枚举。"""
     SENTENCE_TRANSFORMER = "sentence_transformer"
     TRANSFORMERS = "transformers"
     WHISPER = "whisper"
     CLIP = "clip"
-    CROSS_ENCODER = "cross_encoder"
     CUSTOM = "custom"
 
 

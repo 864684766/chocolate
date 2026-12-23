@@ -1,24 +1,28 @@
-# 文档索引
+# 巧克力文档索引
 
-- 项目总览：../README.md（根）
-- RAG：docs/rag/README.md
+> **权威文档**在 media.ai：`docs/ARCHITECTURE.html` 第 13 章（Feeder 契约 + 本地联调拓扑）。
 
-  - 总览：docs/rag/overview.md
-  - 数据接入层：docs/rag/ingestion.md
-  - 数据处理层（多语言/多媒体）：docs/rag/processing.md
-  - 向量化层（多语言嵌入）：docs/rag/vectorization.md
-  - 检索层（召回+重排、多语言）：docs/rag/retrieval.md
-  - 应用层（Gemini 集成）：docs/rag/application.md
-  - 管理与运维：docs/rag/management.md
-  - 设计模式：docs/rag/patterns.md
+本仓库仅保留运行说明，旧 RAG/Agent/Chroma/Meilisearch 文档已删除。
 
-- 其他章节（建议拆分）：
-  - 架构与目录：docs/architecture.md
-  - 快速开始：docs/getting_started.md
-  - Web API：docs/api.md
-  - 测试：docs/tests.md
-  - 扩展与示例：docs/extensions.md
-  - FAQ：docs/faq.md
-  - Claude Code 优化方案：docs/claude_code_optimization.md
-  - 实施指南：docs/implementation_guide.md
-  - 去重策略详解：docs/deduplication_strategies.md
+## 快速链接
+
+| 文档 | 说明 |
+|------|------|
+| [../README.md](../README.md) | 安装、API、本地联调命令 |
+| [../.env.example](../.env.example) | 环境变量（DATABASE_URL、NEO4J、embedding） |
+| [../../media.ai/docs/ARCHITECTURE.html#sec-13-1](../../media.ai/docs/ARCHITECTURE.html#sec-13-1) | `/feed/v1` API 契约 |
+| [../../media.ai/docs/ARCHITECTURE.html#sec-13-2](../../media.ai/docs/ARCHITECTURE.html#sec-13-2) | 双服务 + 共享库本地联调 |
+| [../../deploy/docker-compose.yml](../../deploy/docker-compose.yml) | 仅 PG + Neo4j 数据面 |
+
+## 配置
+
+| 文件 | 说明 |
+|------|------|
+| `config/app_config.json` | 服务器端口、ingestion 扩展名、OCR/ASR/caption、metadata |
+| `config/stopwords.txt` | 关键词抽取停用词表 |
+
+## 测试
+
+```powershell
+poetry run pytest tests/test_feed_*.py -q
+```

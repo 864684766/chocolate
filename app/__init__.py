@@ -1,8 +1,3 @@
-"""应用主包，包含配置、LLM、工具与 Agent 运行器。"""
+"""巧克力喂养服务主包（config + feed + rag processing）。"""
 
-__all__ = [
-    "config",
-    "llm",
-]
-
-
+__all__ = ["config"]

@@ -143,7 +143,7 @@ class ProcessingPipeline:
                 continue
             
             # 规范化文本用于生成稳定 ID（与向量化阶段保持一致）
-            from app.rag.vectorization.metadata_utils import normalize_text_for_vector
+            from app.rag.processing.utils.text_normalize import normalize_text_for_vector
             from hashlib import sha1
             norm_text = normalize_text_for_vector(chunk_text)
             if not norm_text:

@@ -13,6 +13,7 @@ from __future__ import annotations
 - 轻量/重量策略留作扩展位，方法体不超过 20 行。
 """
 
+from pathlib import Path
 from typing import List
 import re
 
@@ -33,19 +34,29 @@ def _get_defaults() -> tuple[str, int, str]:
     return method, topk, lang
 
 
+def _resolve_project_path(path: str) -> Path:
+    """将配置中的相对路径解析为项目根下的绝对路径。"""
+    candidate = Path(path)
+    if candidate.is_absolute():
+        return candidate
+    project_root = Path(__file__).resolve().parents[2]
+    return project_root / path
+
+
 def _load_stopwords(lang: str) -> set[str]:
     """加载停用词集合。
 
-    优先级：配置文件路径 > 内置（use_builtin=true）> 空集合。
+    优先级：配置文件路径（支持相对项目根）> 空集合。
     """
     cfg = get_config_manager().get_config("metadata") or {}
     kw_cfg = cfg.get("keywords") or {}
     sw_cfg = (kw_cfg.get("stopwords") or {})
-    path = str(sw_cfg.get("path" or ""))
+    path = str(sw_cfg.get("path") or "")
     if path:
         try:
-            with open(path, "r", encoding="utf-8") as f:
-                return {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
+            resolved = _resolve_project_path(path)
+            with open(resolved, "r", encoding="utf-8") as handle:
+                return {ln.strip() for ln in handle if ln.strip() and not ln.startswith("#")}
         except (OSError, UnicodeError):
             pass
     return set()

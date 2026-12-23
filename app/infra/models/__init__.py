@@ -1,7 +1,7 @@
 """
-通用模型加载器模块
+通用模型加载器模块。
 
-提供统一的模型加载和缓存机制，支持多种模型类型。
+提供 OCR/ASR/Caption 等多媒体 processing 的统一模型加载与缓存。
 """
 
 from .loaders import (
@@ -13,7 +13,6 @@ from .loaders import (
     TransformersLoader,
     WhisperLoader,
     CLIPLoader,
-    CrossEncoderLoader,
 )
 from . import registry  # 触发自动注册
 
@@ -26,6 +25,4 @@ __all__ = [
     "TransformersLoader",
     "WhisperLoader",
     "CLIPLoader",
-    "CrossEncoderLoader",
 ]
-

@@ -1,265 +1,27 @@
 {
   "app": {
     "name": "chocolate",
-    "version": "1.0.0",
-    "description": "智能AI助手系统"
+    "version": "0.2.0",
+    "description": "巧克力喂养双服务：多媒体清洗后写 PG + Neo4j"
   },
-
   "server": {
     "host": "0.0.0.0",
-    "port": 8000,
-    "reload": true,
-    "description": "API服务器配置"
+    "port": 8001,
+    "reload": false,
+    "description": "Feed API 服务器（本地联调默认 :8001）"
   },
-
-  "llm": {
-    "default_provider": "qwen",
-    "default_model": "Qwen/Qwen3-0.6B",
-    "default_temperature": 0.7,
-    "default_max_new_tokens": 2048,
-    "request_timeout": 30,
-    "description": "大语言模型基础配置"
-  },
-
   "cache": {
     "max_cache_size": 10,
-    "description": "模型实例缓存配置"
+    "description": "OCR/ASR/Caption 模型实例缓存"
   },
-
   "ingestion": {
     "supported_extensions": [
-      ".txt",
-      ".md",
-      ".pdf",
-      ".docx",
-      ".doc",
-      ".png",
-      ".jpg",
-      ".jpeg",
-      ".webp",
-      ".mp3",
-      ".wav",
-      ".mp4",
-      ".mov",
-      ".avi",
-      ".mkv",
-      ".csv",
-      ".xls",
-      ".xlsx"
+      ".txt", ".md", ".pdf", ".docx", ".doc",
+      ".png", ".jpg", ".jpeg", ".webp",
+      ".mp3", ".wav", ".mp4", ".mov", ".avi", ".mkv",
+      ".csv", ".xls", ".xlsx"
     ]
   },
-
-  "vectorization": {
-    "model": "D:/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "device": "auto",
-    "batch_size": 32,
-    "database": {
-      "collection_name": "documents"
-    }
-  },
-
-  "databases": {
-    "chroma": {
-      "host": "124.71.135.104",
-      "port": 8000,
-      "collection_name": "documents"
-    },
-    "meilisearch": {
-      "host": "http://124.71.135.104:7700",
-      "api_key": "aV7bL9pQ3rW5zJ8xK2nF4gH6dC1sE0fT",
-      "index": "documents",
-      "sync_on_index": true
-    },
-    "neo4j": {
-      "url": "http://124.71.135.104:7687/",
-      "user": "neo4j",
-      "password": "qcjz@@3333"
-    }
-  },
-
-  "retrieval": {
-    "preview": {
-      "max_items": 3
-    },
-    "scoring": {
-      "metric": "cosine_distance",
-      "normalize": true,
-      "params": { "alpha": 1.0 }
-    },
-    "rerank": {
-      "model": "D:/models/BAAI/bge-reranker-base",
-      "top_n": 10,
-      "timeout_ms": 800,
-      "batch_size": 16
-    },
-    "hybrid": {
-      "method": "rrf",
-      "rrf_k": 60,
-      "vector_weight": 0.7,
-      "keyword_weight": 0.3
-    }
-  },
-
-  "providers": {
-    "qwen": {
-      "api_key": "",
-      "description": "Qwen 本地/Transformers 提供商",
-      "models": {
-        "Qwen/Qwen3-0.6B": {
-          "description": "Qwen3 0.6B (Transformers)",
-          "backend": "transformers",
-          "model": "D:/models/Qwen/Qwen3-0.6B",
-          "max_new_tokens": 256,
-          "temperature": 0.7,
-          "device_map": "cpu",
-          "torch_dtype": "float16",
-          "enable_thinking": false,
-          "aliases": ["qwen3-0.6b", "qwen3-mini"]
-        }
-      }
-    },
-    "openai": {
-      "api_key": "your_openai_api_key_here",
-      "description": "OpenAI 提供商",
-      "models": {
-        "gpt-4": {
-          "description": "OpenAI GPT-4 模型",
-          "backend": "native",
-          "model": "gpt-4",
-          "max_new_tokens": 1024,
-          "temperature": 0.7,
-          "aliases": ["gpt4"]
-        },
-        "gpt-4-turbo": {
-          "description": "OpenAI GPT-4 Turbo 模型",
-          "backend": "native",
-          "model": "gpt-4-turbo",
-          "max_new_tokens": 1024,
-          "temperature": 0.7
-        },
-        "gpt-3.5-turbo": {
-          "description": "OpenAI GPT-3.5 Turbo 模型",
-          "backend": "native",
-          "model": "gpt-3.5-turbo",
-          "max_new_tokens": 1024,
-          "temperature": 0.7,
-          "aliases": ["gpt35"]
-        }
-      }
-    },
-    "google": {
-      "api_key": "",
-      "description": "Google 提供商",
-      "models": {
-        "gemini-2.5-flash": {
-          "description": "Google Gemini 2.5 Flash 模型",
-          "backend": "native",
-          "model": "gemini-2.5-flash",
-          "max_new_tokens": 2048,
-          "temperature": 0.7,
-          "aliases": ["gemini"]
-        },
-        "gemini-2.5-pro": {
-          "description": "Google Gemini 2.5 Pro 模型",
-          "backend": "native",
-          "model": "gemini-2.5-pro",
-          "max_new_tokens": 2048,
-          "temperature": 0.7,
-          "generation_config": {
-            "response_mime_type": "text/plain",
-            "max_output_tokens": 2048
-          },
-          "safety": {
-            "hate_speech": "BLOCK_NONE",
-            "harassment": "BLOCK_NONE",
-            "sex": "BLOCK_NONE",
-            "danger": "BLOCK_NONE"
-          }
-        },
-
-        "gemini-1.5-flash": {
-          "description": "Google Gemini 1.5 Flash 模型",
-          "backend": "native",
-          "model": "gemini-1.5-flash",
-          "max_new_tokens": 2048,
-          "temperature": 0.7
-        },
-        "gemini-1.5-pro": {
-          "description": "Google Gemini 1.5 Pro 模型",
-          "backend": "native",
-          "model": "gemini-1.5-pro",
-          "max_new_tokens": 2048,
-          "temperature": 0.7,
-          "generation_config": {
-            "response_mime_type": "text/plain",
-            "max_output_tokens": 2048
-          },
-          "safety": {
-            "hate_speech": "BLOCK_NONE",
-            "harassment": "BLOCK_NONE",
-            "sex": "BLOCK_NONE",
-            "danger": "BLOCK_NONE"
-          }
-        },
-
-        "gemini-2.5-flash-image-preview": {
-          "description": "Google Gemini 2.5-flash-image-preview 模型",
-          "backend": "native",
-          "model": "gemini-2.5-flash-image-preview",
-          "max_new_tokens": 2048,
-          "temperature": 0.7,
-          "generation_config": {
-            "response_mime_type": "text/plain",
-            "max_output_tokens": 2048
-          },
-          "safety": {
-            "hate_speech": "BLOCK_NONE",
-            "harassment": "BLOCK_NONE",
-            "sex": "BLOCK_NONE",
-            "danger": "BLOCK_NONE"
-          }
-        }
-      }
-    },
-    "anthropic": {
-      "api_key": "your_anthropic_api_key_here",
-      "description": "Anthropic 提供商",
-      "models": {
-        "claude-3-sonnet-20240229": {
-          "description": "Anthropic Claude 3 Sonnet 模型",
-          "backend": "native",
-          "model": "claude-3-sonnet-20240229",
-          "max_new_tokens": 1024,
-          "temperature": 0.7,
-          "aliases": ["claude"]
-        },
-        "claude-3-haiku-20240307": {
-          "description": "Anthropic Claude 3 Haiku 模型",
-          "backend": "native",
-          "model": "claude-3-haiku-20240307",
-          "max_new_tokens": 1024,
-          "temperature": 0.7
-        },
-        "claude-3-opus-20240229": {
-          "description": "Anthropic Claude 3 Opus 模型",
-          "backend": "native",
-          "model": "claude-3-opus-20240229",
-          "max_new_tokens": 1024,
-          "temperature": 0.7
-        }
-      }
-    }
-  },
-
-  "environment": {
-    "description": "环境配置"
-  },
-
-  "tools": {
-    "available_tools": ["search_docs", "http_get", "calc"],
-    "description": "可用工具列表"
-  },
-
   "media_processing": {
     "chunking": {
       "auto": true,
@@ -321,30 +83,17 @@
     "temp_dir": "D:/test/chocolate/temp",
     "speech_recognition": {
       "model": "whisper-base",
-      "description": "语音识别配置，供视频和音频共用。Whisper 会自动检测语言，无需手动指定。"
+      "description": "语音识别配置，供视频和音频共用"
     },
     "video_processing": {
-      "description": "视频处理配置，包含视频特有的处理选项"
+      "description": "视频处理配置"
     }
-  },
-
-  "prompts": {
-    "react_template": "你是一个智能助理，能够使用工具来帮助回答问题。你有以下工具可用：\n\n{tools}\n可以使用的工具名称有：{tool_names}\n\n这是你和用户之前的对话历史：{chat_history}\n\n使用以下格式：\n\nQuestion: 用户的问题\nThought: 我需要思考如何回答这个问题\nAction: 要使用的工具名称\nAction Input: 工具的输入参数\nObservation: 工具返回的结果\n... (这个 Thought/Action/Action Input/Observation 可以重复多次)\nThought: 现在我知道最终答案了\nFinal Answer: 给用户的最终回答\n\n重要提示：\n1. 用中文思考和回答\n2. 如果需要计算，使用 calc 工具\n3. 如果需要搜索信息，使用 search_docs 工具\n4. 如果需要获取网页内容，使用 http_get 工具\n5. 可以组合使用多个工具来解决复杂问题\n6. 最终答案要简洁明了，用自然语言回答\n\nQuestion: {input}\nThought: {agent_scratchpad}",
-    "retrieval": {
-      "system": "你是一个中文助理，请基于提供的上下文回答问题。要求：1. 只使用上下文中的信息回答，不要编造信息；2. 如果上下文为空或与问题无关，请直接说明'抱歉，我在知识库中没有找到相关信息'；3. 回答要简洁明了，直接回答问题，不要添加思考过程或冗余说明。",
-      "user_template": "问题：{query}\n\n上下文：\n{context}",
-      "empty_result_message": "抱歉，我在知识库中没有找到与您的问题相关的内容。请尝试使用其他关键词或检查问题是否正确。"
-    },
-    "description": "提示词模板配置"
   },
   "logging": {
     "level": "INFO",
     "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     "handlers": {
-      "console": {
-        "enabled": true,
-        "level": "INFO"
-      },
+      "console": { "enabled": true, "level": "INFO" },
       "file": {
         "enabled": true,
         "level": "DEBUG",
@@ -357,15 +106,6 @@
       }
     }
   },
-  "observability": {
-    "langsmith": {
-      "enabled": true,
-      "api_key": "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",
-      "project": "chocolate-dev",
-      "endpoint": "https://api.smith.langchain.com"
-    }
-  },
-
   "language_processing": {
     "chinese": {
       "chunking": {
@@ -385,7 +125,6 @@
       }
     }
   },
-
   "metadata": {
     "default_language": "zh",
     "language_detection": {
@@ -421,31 +160,16 @@
     ],
     "media_type_mapping": {
       "by_extension": {
-        "pdf": "pdf",
-        "doc": "document",
-        "docx": "document",
-        "txt": "text",
-        "md": "text",
-        "png": "image",
-        "jpg": "image",
-        "jpeg": "image",
-        "gif": "image",
-        "bmp": "image",
-        "webp": "image",
-        "mp4": "video",
-        "avi": "video",
-        "mov": "video",
-        "mkv": "video",
-        "mp3": "audio",
-        "wav": "audio",
-        "flac": "audio"
+        "pdf": "pdf", "doc": "document", "docx": "document",
+        "txt": "text", "md": "text",
+        "png": "image", "jpg": "image", "jpeg": "image", "gif": "image",
+        "bmp": "image", "webp": "image",
+        "mp4": "video", "avi": "video", "mov": "video", "mkv": "video",
+        "mp3": "audio", "wav": "audio", "flac": "audio"
       },
       "by_content_type": {
-        "image/": "image",
-        "video/": "video",
-        "audio/": "audio",
-        "application/pdf": "pdf",
-        "text/": "text"
+        "image/": "image", "video/": "video", "audio/": "audio",
+        "application/pdf": "pdf", "text/": "text"
       },
       "default": "text",
       "by_keyword": {
@@ -464,7 +188,7 @@
       "method": "textrank",
       "topk": 10,
       "lang": "auto",
-      "stopwords": { "path": "D:/test/chocolate/docs/stopWord.txt" }
+      "stopwords": { "path": "config/stopwords.txt" }
     },
     "quality": {
       "min_len": 20,

@@ -8,7 +8,6 @@ from app.rag.data_ingestion.validators import classify_files
 from app.rag.data_ingestion.sources.manual_upload import ManualUploadSource, UploadItem
 from app.rag.processing.interfaces import RawSample
 from app.rag.processing.metadata_manager import MetadataManager
-from app.rag.processing.pipeline import ProcessingPipeline
 from app.config import get_config_manager
 
 
@@ -183,26 +182,19 @@ def make_raw_sample_objects(raw_list: List[Dict[str, Any]]) -> List[RawSample]:
     """
     return [RawSample(bytes=raw["bytes"], meta=raw["meta"]) for raw in raw_list]
 
-def process_and_vectorize(samples: List[RawSample]) -> Dict[str, int]:
-    """处理并向量化入口。
+def count_processed_chunks(samples: List[RawSample]) -> int:
+    """仅统计 processing 产出 chunk 数（不写库）。
 
-    用处：在文件上传后串联 Processing 与 Vectorization 层；
-    将 `ProcessedChunk.text` 编码为向量并写入向量库。
+    用处：测试或预览分块数量；生产写库走 ``app.feed.pipeline_service``。
 
     Args:
-        samples (List[RawSample]): 标准化后的原始样本列表。
+        samples: 标准化原始样本。
 
     Returns:
-        Dict[str, int]: {"chunks": 分块数量, "embedded": 已向量化数量}。
+        int: 分块数量。
     """
-    from app.rag.vectorization import VectorIndexer, VectorizationConfig
     from app.rag.processing.quality_checker import SimpleQualityAssessor
+
     pipeline = ProcessingPipeline(quality=SimpleQualityAssessor())
     chunks = pipeline.run(samples)
-    if not chunks:
-        return {"chunks": 0, "embedded": 0}
-
-    cfg = VectorizationConfig.from_config_manager()
-    indexer = VectorIndexer(cfg)
-    embedded = indexer.index_chunks(chunks)
-    return {"chunks": len(chunks), "embedded": embedded}
+    return len(chunks)

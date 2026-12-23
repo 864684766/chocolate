@@ -1,0 +1,11 @@
+# Chocolate 项目级 Poetry 配置
+# 覆盖全局 virtualenvs.create=false，强制使用项目内 .venv（Python 3.13）
+
+[virtualenvs]
+create = true
+in-project = true
+prefer-active-python = false
+
+[installer]
+# 优先装 wheel，避免 Windows 上从源码编译 numpy/llvmlite
+max-workers = 4

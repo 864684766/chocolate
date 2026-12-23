@@ -1,14 +1,14 @@
 """
-模型加载器注册表
+模型加载器注册表。
 
-自动注册所有内置的模型加载器。
+职责：注册 OCR/ASR/Caption 等 processing 所需加载器；
+何时调用：import app.infra.models 时自动执行。
 """
 
 from .loaders import (
     ModelLoader,
     ModelType,
     CLIPLoader,
-    CrossEncoderLoader,
     SentenceTransformerLoader,
     TransformersLoader,
     WhisperLoader,
@@ -16,17 +16,11 @@ from .loaders import (
 
 
 def register_default_loaders() -> None:
-    """注册所有默认的模型加载器
-    
-    用处：在模块导入时自动注册所有内置的模型加载器，使 ModelLoader 能够加载各种类型的模型。
-    """
+    """注册喂养 processing 使用的默认模型加载器。"""
     ModelLoader.register_loader(ModelType.SENTENCE_TRANSFORMER, SentenceTransformerLoader)
     ModelLoader.register_loader(ModelType.TRANSFORMERS, TransformersLoader)
     ModelLoader.register_loader(ModelType.WHISPER, WhisperLoader)
     ModelLoader.register_loader(ModelType.CLIP, CLIPLoader)
-    ModelLoader.register_loader(ModelType.CROSS_ENCODER, CrossEncoderLoader)
 
 
-# 自动注册默认加载器
 register_default_loaders()
-
